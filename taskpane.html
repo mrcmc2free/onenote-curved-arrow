@@ -221,14 +221,7 @@
 
         await OneNote.run(async (context) => {
           const page = context.application.getActivePage();
-          const outline = page.getActiveOutlineOrNull();
-          const imgHtml = `<img src="data:image/png;base64,${base64Only}" />`;
-
-          if (outline) {
-            outline.appendHtml(imgHtml);
-          } else {
-            page.addOutline(100, 100, imgHtml);
-          }
+          page.addOutline(100, 100, imgHtml);
 
           await context.sync();
         });
